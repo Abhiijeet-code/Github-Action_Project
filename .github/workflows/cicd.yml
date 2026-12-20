@@ -24,8 +24,7 @@ jobs:
     
     steps:
     - uses: actions/checkout@v4
-    - name: Set up JDK 21
-      name: Verify Java and Maven
+    - name: Verify Java and Maven
       run: |
         java -version
         mvn -version
