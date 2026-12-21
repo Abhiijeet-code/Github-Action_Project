@@ -10,12 +10,21 @@ jobs:
     runs-on: self-hosted
 
     env:
-      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
-      PATH: /usr/lib/jvm/java-21-openjdk-amd64/bin:/usr/local/bin:/usr/bin:/bin
+      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-crac-amd64
+      PATH: /usr/lib/jvm/java-21-openjdk-crac-amd64/bin:/usr/local/bin:/usr/bin:/bin
 
     steps:
       - uses: actions/checkout@v4
-
+      - name: Verify Java Compiler
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME"
+          which java
+          which javac
+          java -version
+          javac -version
+          mvn -version
+          javac --release 21 -version
+          
       - name: Verify Java and Maven
         run: |
           java -version
@@ -30,8 +39,8 @@ jobs:
     needs: compile
 
     env:
-      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
-      PATH: /usr/lib/jvm/java-21-openjdk-amd64/bin:/usr/local/bin:/usr/bin:/bin
+      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-crac-amd64
+      PATH: /usr/lib/jvm/java-21-openjdk-crac-amd64/bin:/usr/local/bin:/usr/bin:/bin
 
     steps:
       - uses: actions/checkout@v4
@@ -74,8 +83,8 @@ jobs:
     needs: security-check
 
     env:
-      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
-      PATH: /usr/lib/jvm/java-21-openjdk-amd64/bin:/usr/local/bin:/usr/bin:/bin
+     JAVA_HOME: /usr/lib/jvm/java-21-openjdk-crac-amd64
+     PATH: /usr/lib/jvm/java-21-openjdk-crac-amd64/bin:/usr/local/bin:/usr/bin:/bin
 
     steps:
       - uses: actions/checkout@v4
