@@ -71,7 +71,7 @@ jobs:
 
   test:
     runs-on: self-hosted
-    needs: compile
+    needs: security-check
 
     env:
       JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
