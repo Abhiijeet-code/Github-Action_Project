@@ -113,7 +113,7 @@ jobs:
           java -version
           mvn -version
 
-      - name: Unit test cases
+      - name: Build Project
         run: mvn -B -ntp clean package
 
       - uses: actions/checkout@v7
