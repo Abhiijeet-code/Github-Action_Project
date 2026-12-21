@@ -54,4 +54,16 @@ jobs:
     - name: Gitleaks Code Scan
       run: gitleaks git .  --report-format json --report-path gitleaks-report.json
 
-  
+  test:
+    runs-on: self-hosted
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Verify Java and Maven
+      run: |
+        java -version
+        mvn -version
+
+    - name: Unit test cases
+      run: mvn clean test
+    
